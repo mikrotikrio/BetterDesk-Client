@@ -1,1 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" viewBox="66.993 897.484 26 26"><linearGradient id="a" x1=".148" x2=".845" y1=".851" y2=".154" gradientTransform="matrix(26.301 0 0 26.331 90.674 911.757)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0071ff"/><stop offset="1" stop-color="#00bfe1"/></linearGradient><defs><linearGradient xlink:href="#a" id="b" x1=".148" x2=".845" y1=".851" y2=".154" gradientTransform="matrix(26.00048 0 0 25.99935 66.993 897.485)" gradientUnits="userSpaceOnUse"/></defs><path fill="url(#b)" d="m89.318 903.552-2.135 2.122c-.376.337-.558.879-.347 1.337 1.422 2.976.882 6.524-1.452 8.856-2.335 2.331-5.887 2.87-8.866 1.449-.439-.197-.954-.03-1.292.312l-2.17 2.167a1.154 1.154 0 0 0 .208 1.81 13.005 13.005 0 0 0 15.91-1.912 12.97 12.97 0 0 0 1.956-15.887 1.154 1.154 0 0 0-1.812-.254zm-18.467-2.305a12.969 12.969 0 0 0-2.02 15.885 1.154 1.154 0 0 0 1.812.254l2.124-2.11c.385-.336.572-.884.359-1.348-1.423-2.976-.884-6.524 1.451-8.856 2.334-2.332 5.887-2.871 8.866-1.45.434.194.942.033 1.281-.3l2.182-2.18a1.152 1.152 0 0 0-.208-1.81 13.009 13.009 0 0 0-15.893 1.973z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="stem" x1="50" y1="75" x2="80" y2="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#435985"/>
+      <stop offset=".65" stop-color="#79b7d7"/>
+      <stop offset="1" stop-color="#2cbef0"/>
+    </linearGradient>
+    <linearGradient id="leg" x1="105" y1="105" x2="133" y2="149" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1e3e7c"/>
+      <stop offset=".75" stop-color="#57b3de"/>
+      <stop offset="1" stop-color="#40beeb"/>
+    </linearGradient>
+    <linearGradient id="loop" x1="40" x2="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#bfc3c6"/>
+      <stop offset=".13" stop-color="#fff"/>
+      <stop offset=".85" stop-color="#fff"/>
+      <stop offset="1" stop-color="#bfc3c6"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="96" y1="112" x2="104" y2="93" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#bfc3c6"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+  </defs>
+  <circle cx="96" cy="96" r="96" fill="#0f2a3f"/>
+  <path fill="url(#stem)" d="M40.5 101C42 84 55 65 71 64.5V137a15.25 15.25 0 0 1-30.5 0Z"/>
+  <path fill="url(#leg)" d="m92 121 13-22 53 52.5h-36Z"/>
+  <path fill="url(#loop)" d="M40.5 58c0-10 8-18 18-18H109c17 0 31 14 31 32 0 16-11 28-28 32-10 2-18 8-16 21l-12-12c-7-7-7-17 1-24 5-5 11-8 18-9 5-1 7-4 7-8 0-4-3-7-8-7H71c-15 0-27 16-30.5 40Z"/>
+  <path fill="url(#fold)" d="M85 89c-8 7-8 17-1 24l12 12c-2-13 6-19 16-21-13 2-23-3-27-15Z"/>
+</svg>
