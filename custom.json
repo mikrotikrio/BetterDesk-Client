@@ -1,0 +1,13 @@
+{
+  "app-name": "ReceitaNet Support Agent",
+  "conn-type": "incoming",
+  "disable-settings": "Y",
+  "override-settings": {
+    "custom-rendezvous-server": "support.mikrotikrio.com.br:21116",
+    "relay-server": "support.mikrotikrio.com.br:21117",
+    "api-server": "https://api.support.mikrotikrio.com.br",
+    "key": "1ZCebICYM1shA8FBwFaNHWA4zjUYYhN8UQXNUU2R5R0=",
+    "hide-server-settings": "Y",
+    "hide-help-cards": "Y"
+  }
+}
