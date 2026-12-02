@@ -239,6 +239,11 @@ Example configs: [`examples/betterdesk-custom.example.json`](../examples/betterd
 
 Release workflow (clean desktop agents + installers + generator templates): [`.github/workflows/betterdesk-desktop-release.yml`](../.github/workflows/betterdesk-desktop-release.yml). Desktop-only reusable build: [`.github/workflows/flutter-build.yml`](../.github/workflows/flutter-build.yml).
 
+macOS CI produces only Intel (x86_64) builds for the Full Client and the Support
+Agent (generic and embedded). It does not produce native Apple Silicon (macOS
+ARM64) binaries, so the CI release template package may be published without
+the macOS ARM64 template.
+
 ## Generator template validation
 
 The release workflow publishes clean templates only. The Support Agent is created later

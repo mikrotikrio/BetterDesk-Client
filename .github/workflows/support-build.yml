@@ -100,7 +100,7 @@ jobs:
             (cd stage && zip -qr "../out/betterdesk-support-${GENERATION_ID}-windows-${arch}.zip" "windows-${arch}")
           done
 
-          for arch in x86_64 aarch64; do
+          for arch in x86_64; do
             archive="$(find "raw/macos" -type f -name "*-${arch}-app.tar.gz" -print -quit)"
             test -n "${archive}"
             mkdir -p "stage/macos-${arch}"

@@ -184,41 +184,17 @@ jobs:
   package-clean-and-release:
     name: Package clean BetterDesk Client + release notes
     needs: [prepare, build-desktop, build-support]
-    # `always()` so one cancelled matrix leg (e.g. macOS arm64 with no runner)
-    # does not skip packaging. Completeness check below still refuses any other gap.
-    if: always() && needs.prepare.result == 'success'
     runs-on: ubuntu-22.04
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
       MSI_REVISION: ${{ needs.prepare.outputs.msi_revision }}
     permissions:
       contents: write
-      actions: read
     steps:
       - name: Checkout
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
-
-      # The macOS arm64 leg is cancelled before it is scheduled (no `macos-14`
-      # runner is assigned, consistently since 8 Nov). Allow that one gap for
-      # both Full and Support matrices; any other non-success still aborts.
-      - name: Check build matrix completeness
-        if: needs.build-desktop.result != 'success' || needs.build-support.result != 'success'
-        run: |
-          set -euo pipefail
-          JOBS="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?per_page=100" \
-            --jq '.jobs[] | select(.conclusion != "success" and .conclusion != null) | .name')"
-          echo "Non-successful jobs:"; echo "${JOBS}"
-          OTHER="$(printf '%s\n' "${JOBS}" | grep -v '^$' \
-            | grep -v 'aarch64-apple-darwin$' || true)"
-          if [ -n "${OTHER}" ]; then
-            echo "::error::Unified build matrix unfinished (desktop='${{ needs.build-desktop.result }}' support='${{ needs.build-support.result }}'); refusing to package. Also failed: ${OTHER}"
-            exit 1
-          fi
-          echo "::warning::Publishing without macOS arm64: no runner was assigned for that leg."
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Prepare source version
         run: |
@@ -290,13 +266,6 @@ jobs:
           name: support-betterdesk-unsigned-macos-x86_64
           path: raw/macos-x86_64
 
-      - name: Download Support macOS ARM64
-        continue-on-error: true
-        uses: actions/download-artifact@v4
-        with:
-          name: support-betterdesk-unsigned-macos-aarch64
-          path: raw/macos-aarch64
-
       - name: Download Support Linux x64
         uses: actions/download-artifact@v4
         with:
@@ -322,7 +291,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p dist/{windows-x86_64,windows-aarch64,linux-x86_64,linux-aarch64,macos-x86_64,macos-aarch64,msi-template,clean}
+          mkdir -p dist/{windows-x86_64,windows-aarch64,linux-x86_64,linux-aarch64,macos-x86_64,msi-template,clean}
 
           for arch in x86_64 aarch64; do
             src=$(find dist-raw -maxdepth 2 -type d -name "desktop-rustdesk-unsigned-windows-${arch}" | head -n1 || true)
@@ -353,7 +322,7 @@ jobs:
             done
           fi
 
-          for arch in x86_64 aarch64; do
+          for arch in x86_64; do
             src=$(find dist-raw -maxdepth 2 -type d -name "desktop-betterdesk-unsigned-macos-${arch}" | head -n1 || true)
             if [ -z "${src}" ]; then
               src=$(find dist-raw -maxdepth 2 -type d -name "betterdesk-unsigned-macos-${arch}" | head -n1 || true)
@@ -460,8 +429,8 @@ jobs:
         run: |
           python3 scripts/test_release_download_table.py
           python3 scripts/test_generator_contract.py
-          # macOS arm64 is optional (no runner); pack with --allow-missing so the
-          # Generator archive can ship without that leg.
+          # The CI matrix does not build macOS ARM64, so allow the Generator
+          # archive to omit that template.
           python3 scripts/pack_generator_templates.py \
             --dist-root dist \
             --out dist/generator-templates \
